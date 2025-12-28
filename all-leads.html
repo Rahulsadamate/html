@@ -1,0 +1,1274 @@
+<html>
+<head>
+  <style>
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --bg-primary: #f8f9fa;
+      --bg-secondary: #fff;
+      --text-primary: #333;
+      --text-secondary: #666;
+      --border-color: #e5e7eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar-left {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .navbar h2 {
+      color: var(--text-primary);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .navbar-right {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .theme-switcher {
+      display: flex;
+      gap: 6px;
+      border-right: 1px solid var(--border-color);
+      padding-right: 15px;
+    }
+
+    .theme-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.1);
+      border-color: #ccc;
+    }
+
+    .theme-blue {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .theme-yellow {
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    }
+
+    .theme-red {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .back-btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .container {
+      padding: 25px 30px;
+      max-width: 1800px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .toolbar {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .filter-select {
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 13px;
+      background: var(--bg-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-primary);
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 4px;
+    }
+
+    .view-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 3px;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .view-btn.active {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .pivot-controls {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .pivot-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .pivot-select {
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 13px;
+      background: var(--bg-secondary);
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .table-wrapper {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .leads-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .leads-table thead {
+      background: #f3f4f6;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .leads-table th {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .leads-table th:hover {
+      background: #e5e7eb;
+    }
+
+    .leads-table tbody tr {
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.2s;
+    }
+
+    .leads-table tbody tr:hover {
+      background: #fafbfc;
+    }
+
+    .leads-table tbody tr.selected {
+      background: rgba(102, 126, 234, 0.08);
+    }
+
+    .leads-table td {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .lead-name-cell {
+      font-weight: 600;
+      color: var(--primary-color);
+      cursor: pointer;
+    }
+
+    .lead-name-cell:hover {
+      text-decoration: underline;
+    }
+
+    .company-cell {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .status-new {
+      background: #dbeafe;
+      color: #0c4a6e;
+    }
+
+    .status-inprocess {
+      background: #fef08a;
+      color: #713f12;
+    }
+
+    .status-pitch {
+      background: #fcdab9;
+      color: #7c2d12;
+    }
+
+    .status-demo {
+      background: #cffafe;
+      color: #164e63;
+    }
+
+    .status-qualified {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-destroyed {
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .source-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .actions-cell {
+      text-align: right;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary-color);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px 8px;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      color: var(--secondary-color);
+      transform: scale(1.2);
+    }
+
+    .detail-panel {
+      display: none;
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 420px;
+      height: 100vh;
+      background: var(--bg-primary);
+      border-left: 2px solid var(--border-color);
+      box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+      z-index: 100;
+      overflow-y: auto;
+      animation: slideInRight 0.3s ease;
+      padding-top: 0;
+    }
+
+    .detail-header {
+      padding: 24px 20px;
+      border-bottom: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(4px);
+    }
+
+    .detail-title-section {
+      flex: 1;
+    }
+
+    .detail-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .detail-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .close-detail {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      padding: 4px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .close-detail:hover {
+      color: var(--text-primary);
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .detail-content {
+      padding: 12px 0;
+    }
+
+    .pipeline-section {
+      padding: 20px;
+      margin: 0 12px 12px 12px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .pipeline-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      letter-spacing: 0.8px;
+    }
+
+    .pipeline-stages {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .pipeline-stages::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .pipeline-stages::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 2px;
+    }
+
+    .pipeline-stage {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-secondary);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      min-width: 46px;
+      text-align: center;
+    }
+
+    .pipeline-stage:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background: rgba(102, 126, 234, 0.03);
+      transform: translateY(-2px);
+      box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
+    }
+
+    .pipeline-stage.active {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .info-card {
+      padding: 20px;
+      margin: 0 12px 12px 12px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s;
+    }
+
+    .info-card:hover {
+      border-color: rgba(102, 126, 234, 0.2);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .info-card-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      letter-spacing: 0.8px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .info-row:last-child {
+      margin-bottom: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .info-value {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: right;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .info-value a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .info-value a:hover {
+      text-decoration: underline;
+    }
+
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 16px 20px;
+      margin: 0 12px 12px 12px;
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .action-btn-small {
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .action-btn-small:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background: rgba(102, 126, 234, 0.05);
+    }
+
+    .timeline-section {
+      padding: 20px;
+      margin: 0 12px 12px 12px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .timeline-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      letter-spacing: 0.8px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      .detail-panel {
+        width: 100%;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        min-width: auto;
+      }
+
+      .filter-group {
+        width: 100%;
+      }
+
+      .filter-select {
+        width: 100%;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+
+    .pivot-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .pivot-table thead th {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pivot-table tbody td {
+      padding: 14px 16px;
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+    }
+
+    .pivot-table tbody tr:hover {
+      background: #fafbfc;
+    }
+
+    .pivot-row-header {
+      font-weight: 700;
+      color: var(--text-primary);
+      background: rgba(102, 126, 234, 0.05);
+    }
+
+    .pivot-cell-number {
+      text-align: center;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .pivot-cell-total {
+      background: rgba(102, 126, 234, 0.1);
+      font-weight: 700;
+      color: var(--primary-color);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href="home.html" class="back-btn">← Back</a>
+      <h2>Leads Management</h2>
+    </div>
+    <div class="navbar-right">
+      <div class="theme-switcher">
+        <button class="theme-btn theme-blue" onclick="setTheme('blue')" title="Blue Theme"></button>
+        <button class="theme-btn theme-yellow" onclick="setTheme('yellow')" title="Yellow Theme"></button>
+        <button class="theme-btn theme-red" onclick="setTheme('red')" title="Red Theme"></button>
+      </div>
+      <a href="index.html"><button class="back-btn">Logout</button></a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">All Leads</h1>
+      <div class="header-actions">
+        <a href="create-lead.html"><button class="btn-primary">+ Create Lead</button></a>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by name, email, or company..." onkeyup="filterLeads()">
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Status:</label>
+        <select class="filter-select" id="statusFilter" onchange="filterLeads()">
+          <option value="">All Status</option>
+          <option value="new">New</option>
+          <option value="inprocess">In Process</option>
+          <option value="pitch">Sales Pitch</option>
+          <option value="demo">Demo</option>
+          <option value="qualified">Qualified</option>
+          <option value="destroyed">Destroyed</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Source:</label>
+        <select class="filter-select" id="sourceFilter" onchange="filterLeads()">
+          <option value="">All Sources</option>
+          <option value="website">Website</option>
+          <option value="referral">Referral</option>
+          <option value="email">Email Campaign</option>
+          <option value="social">Social Media</option>
+          <option value="event">Event</option>
+        </select>
+      </div>
+      <div class="view-toggle" style="margin-left: auto;">
+        <button class="view-btn active" onclick="switchView('table')">📊 Table</button>
+        <button class="view-btn" onclick="switchView('pivot')">🔄 Pivot</button>
+      </div>
+    </div>
+
+    <div id="tableView" class="table-wrapper">
+      <table class="leads-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Source</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="leadsTableBody">
+          <tr>
+            <td colspan="7" class="empty-state">
+              <div class="empty-state-icon">📋</div>
+              <div>No leads found</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="pivotView" style="display: none;">
+      <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 16px 20px; margin-bottom: 20px; display: flex; gap: 15px; align-items: center;">
+        <div class="pivot-label">Pivot By:</div>
+        <select class="pivot-select" id="pivotDimension" onchange="generatePivotTable()">
+          <option value="status">Status</option>
+          <option value="source">Source</option>
+          <option value="company">Company</option>
+        </select>
+        <div class="pivot-label" style="margin-left: 20px;">Compare By:</div>
+        <select class="pivot-select" id="pivotCompare" onchange="generatePivotTable()">
+          <option value="source">Source</option>
+          <option value="status">Status</option>
+          <option value="company">Company</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table class="pivot-table" id="pivotTableBody">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-header">
+      <div class="detail-title-section">
+        <div class="detail-title" id="detailName"></div>
+        <div class="detail-subtitle" id="detailSubtitle"></div>
+      </div>
+      <button class="close-detail" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="detail-content" id="detailContent"></div>
+  </div>
+
+  <script>
+    let leads = [];
+    let filteredLeads = [];
+    let selectedLead = null;
+
+    function loadLeads() {
+      leads = JSON.parse(localStorage.getItem('leads')) || [];
+      if (leads.length === 0) {
+        // Sample data
+        leads = [
+          {
+            id: 1,
+            firstName: 'John',
+            lastName: 'Doe',
+            email: 'john@example.com',
+            phone: '555-0101',
+            company: 'Tech Corp',
+            position: 'Manager',
+            source: 'website',
+            status: 'new',
+            notes: 'Interested in our services',
+            createdAt: new Date().toISOString(),
+            activities: []
+          },
+          {
+            id: 2,
+            firstName: 'Jane',
+            lastName: 'Smith',
+            email: 'jane@example.com',
+            phone: '555-0102',
+            company: 'Design Inc',
+            position: 'Director',
+            source: 'referral',
+            status: 'qualified',
+            notes: 'Ready for demo',
+            createdAt: new Date(Date.now() - 86400000).toISOString(),
+            activities: []
+          }
+        ];
+        localStorage.setItem('leads', JSON.stringify(leads));
+      }
+      filterLeads();
+    }
+
+    function filterLeads() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const statusFilter = document.getElementById('statusFilter').value;
+      const sourceFilter = document.getElementById('sourceFilter').value;
+
+      filteredLeads = leads.filter(lead => {
+        const matchSearch = !searchTerm || 
+          `${lead.firstName} ${lead.lastName}`.toLowerCase().includes(searchTerm) ||
+          lead.email.toLowerCase().includes(searchTerm) ||
+          lead.company.toLowerCase().includes(searchTerm);
+        
+        const matchStatus = !statusFilter || lead.status === statusFilter;
+        const matchSource = !sourceFilter || lead.source === sourceFilter;
+
+        return matchSearch && matchStatus && matchSource;
+      });
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('leadsTableBody');
+      
+      if (filteredLeads.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty-state">
+                <div class="empty-state-icon">📋</div>
+                <div>No leads found</div>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filteredLeads.map(lead => `
+        <tr class="${selectedLead?.id === lead.id ? 'selected' : ''}" onclick="selectLeadRow(${lead.id})">
+          <td><span class="lead-name-cell">${lead.firstName} ${lead.lastName}</span></td>
+          <td><span class="company-cell">${lead.company}</span></td>
+          <td><span class="company-cell">${lead.email}</span></td>
+          <td><span class="company-cell">${lead.phone}</span></td>
+          <td><span class="status-badge status-${lead.status}">${getStatusLabel(lead.status)}</span></td>
+          <td><span class="source-badge">${lead.source}</span></td>
+          <td class="actions-cell">
+            <button class="action-btn" title="Edit" onclick="event.stopPropagation(); editLead(${lead.id})">✏️</button>
+            <button class="action-btn" title="Delete" onclick="event.stopPropagation(); deleteLead(${lead.id})">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function getStatusLabel(status) {
+      const labels = {
+        'new': 'New',
+        'inprocess': 'In Process',
+        'pitch': 'Sales Pitch',
+        'demo': 'Demo',
+        'qualified': 'Qualified',
+        'destroyed': 'Destroyed'
+      };
+      return labels[status] || status;
+    }
+
+    function selectLeadRow(id) {
+      selectedLead = leads.find(l => l.id === id);
+      renderTable();
+      showDetail();
+    }
+
+    function showDetail() {
+      if (!selectedLead) return;
+
+      const statusOptions = ['new', 'inprocess', 'pitch', 'demo', 'qualified', 'destroyed'];
+      const formattedDate = new Date(selectedLead.createdAt).toLocaleDateString();
+      const recentActivities = (selectedLead.activities || []).slice(-5).reverse();
+      
+      document.getElementById('detailName').textContent = `${selectedLead.firstName} ${selectedLead.lastName}`;
+      document.getElementById('detailSubtitle').textContent = `${selectedLead.company} - ${getStatusLabel(selectedLead.status)}`;
+      document.getElementById('detailContent').innerHTML = `
+        <div class="pipeline-section">
+          <div class="pipeline-title">Lead Pipeline</div>
+          <div class="pipeline-stages">
+            ${statusOptions.map(status => `
+              <button class="pipeline-stage ${selectedLead.status === status ? 'active' : ''}" 
+                onclick="updateStatus('${status}')" title="${getStatusLabel(status)}">
+                ${getStatusEmoji(status)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">Contact Information</div>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value"><a href="mailto:${selectedLead.email}">${selectedLead.email}</a></span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Phone</span>
+            <span class="info-value"><a href="tel:${selectedLead.phone}">${selectedLead.phone}</a></span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Company</span>
+            <span class="info-value">${selectedLead.company}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Position</span>
+            <span class="info-value">${selectedLead.position || '—'}</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">Lead Details</div>
+          <div class="info-row">
+            <span class="info-label">Source</span>
+            <span class="info-value">${capitalize(selectedLead.source)}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="info-value">${getStatusLabel(selectedLead.status)}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Created</span>
+            <span class="info-value">${formattedDate}</span>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="action-btn-small">☎️ Call</button>
+          <button class="action-btn-small">📧 Email</button>
+          <button class="action-btn-small">📝 Add Note</button>
+          <button class="action-btn-small">📅 Schedule</button>
+        </div>
+
+        ${recentActivities.length > 0 ? `
+          <div class="timeline-section">
+            <div class="timeline-title">Activity Timeline</div>
+            ${recentActivities.map(activity => {
+              const time = new Date(activity.timestamp);
+              const timeStr = time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+              const dateStr = time.toLocaleDateString();
+              return `
+                <div class="timeline-item">
+                  <div class="timeline-icon">${getActivityEmoji(activity.type)}</div>
+                  <div class="timeline-content">
+                    <div class="timeline-type">${getActivityType(activity.type)}</div>
+                    <div class="timeline-text">${activity.description}</div>
+                    <div class="timeline-time">${dateStr} at ${timeStr}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+
+        <div class="notes-section">
+          <div class="notes-title">Notes</div>
+          <div class="notes-content ${!selectedLead.notes ? 'empty' : ''}">
+            ${selectedLead.notes || 'No notes added yet'}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detailPanel').classList.add('active');
+    }
+
+    function getStatusEmoji(status) {
+      const emojis = {
+        'new': '🆕',
+        'inprocess': '⏳',
+        'pitch': '🎯',
+        'demo': '🎬',
+        'qualified': '✅',
+        'destroyed': '❌'
+      };
+      return emojis[status] || '•';
+    }
+
+    function getActivityEmoji(type) {
+      const emojis = {
+        'status_change': '📌',
+        'note_added': '📝',
+        'call_made': '☎️',
+        'email_sent': '📧'
+      };
+      return emojis[type] || '•';
+    }
+
+    function getActivityType(type) {
+      const types = {
+        'status_change': '📌 Status Changed',
+        'note_added': '📝 Note Added',
+        'call_made': '☎️ Call Made',
+        'email_sent': '📧 Email Sent'
+      };
+      return types[type] || type;
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function closeDetail() {
+      document.getElementById('detailPanel').classList.remove('active');
+      selectedLead = null;
+      renderTable();
+    }
+
+    function updateStatus(newStatus) {
+      if (!selectedLead) return;
+      
+      selectedLead.status = newStatus;
+      const leadIndex = leads.findIndex(l => l.id === selectedLead.id);
+      leads[leadIndex] = selectedLead;
+      localStorage.setItem('leads', JSON.stringify(leads));
+      
+      filterLeads();
+      showDetail();
+    }
+
+    function editLead(id) {
+      alert('Edit functionality coming soon');
+    }
+
+    function deleteLead(id) {
+      if (confirm('Are you sure you want to delete this lead?')) {
+        leads = leads.filter(l => l.id !== id);
+        localStorage.setItem('leads', JSON.stringify(leads));
+        closeDetail();
+        filterLeads();
+      }
+    }
+
+    function setTheme(theme) {
+      const themes = {
+        blue: { primary: '#667eea', secondary: '#764ba2' },
+        yellow: { primary: '#f6d365', secondary: '#fda085' },
+        red: { primary: '#f093fb', secondary: '#f5576c' }
+      };
+      
+      const selected = themes[theme];
+      document.documentElement.style.setProperty('--primary-color', selected.primary);
+      document.documentElement.style.setProperty('--secondary-color', selected.secondary);
+      localStorage.setItem('theme', theme);
+    }
+
+    function loadTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'blue';
+      setTheme(savedTheme);
+    }
+
+    function switchView(view) {
+      const tableView = document.getElementById('tableView');
+      const pivotView = document.getElementById('pivotView');
+      const buttons = document.querySelectorAll('.view-btn');
+      
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (view === 'table') {
+        tableView.style.display = 'block';
+        pivotView.style.display = 'none';
+      } else {
+        tableView.style.display = 'none';
+        pivotView.style.display = 'block';
+        generatePivotTable();
+      }
+    }
+
+    function generatePivotTable() {
+      const dimension = document.getElementById('pivotDimension').value;
+      const compare = document.getElementById('pivotCompare').value;
+      
+      // Create pivot data structure
+      const pivotData = {};
+      
+      filteredLeads.forEach(lead => {
+        const rowKey = lead[dimension] || 'Unknown';
+        const colKey = lead[compare] || 'Unknown';
+        
+        if (!pivotData[rowKey]) {
+          pivotData[rowKey] = {};
+        }
+        if (!pivotData[rowKey][colKey]) {
+          pivotData[rowKey][colKey] = 0;
+        }
+        pivotData[rowKey][colKey]++;
+      });
+      
+      // Get unique values
+      const rows = Object.keys(pivotData).sort();
+      const cols = new Set();
+      rows.forEach(row => {
+        Object.keys(pivotData[row]).forEach(col => cols.add(col));
+      });
+      const sortedCols = Array.from(cols).sort();
+      
+      // Build table HTML
+      let html = '<thead><tr><th>' + capitalize(dimension) + '</th>';
+      sortedCols.forEach(col => {
+        html += '<th style="text-align: center;">' + capitalize(String(col)) + '</th>';
+      });
+      html += '<th style="text-align: center;">Total</th></tr></thead><tbody>';
+      
+      let grandTotal = 0;
+      rows.forEach(row => {
+        html += '<tr><td class="pivot-row-header">' + capitalize(String(row)) + '</td>';
+        let rowTotal = 0;
+        
+        sortedCols.forEach(col => {
+          const count = pivotData[row][col] || 0;
+          rowTotal += count;
+          html += '<td class="pivot-cell-number">' + count + '</td>';
+        });
+        
+        grandTotal += rowTotal;
+        html += '<td class="pivot-cell-total">' + rowTotal + '</td></tr>';
+      });
+      
+      // Add totals row
+      html += '<tr style="background: rgba(102, 126, 234, 0.15); font-weight: 700;"><td class="pivot-row-header">Total</td>';
+      sortedCols.forEach(col => {
+        let colTotal = 0;
+        rows.forEach(row => {
+          colTotal += pivotData[row][col] || 0;
+        });
+        html += '<td class="pivot-cell-total">' + colTotal + '</td>';
+      });
+      html += '<td class="pivot-cell-total">' + grandTotal + '</td></tr>';
+      
+      html += '</tbody>';
+      
+      const table = document.getElementById('pivotTableBody');
+      table.innerHTML = html;
+    }
+
+    loadTheme();
+    loadLeads();
+  </script>
+</body>
+</html>
